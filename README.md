@@ -6,20 +6,7 @@ A reproducible Python capstone covering transaction economics, customer segmenta
 
 *Illustration uses generated fictional data. Revenue excludes tax and includes delivery. Spend and revenue moving together does not establish causal lift.*
 
-## Run the demo
-
-Python 3.11+ is recommended. From the repository root on Windows PowerShell
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m pytest -q
-python main.py --demo
 ```
-
-The demo generates fictional inputs and writes aggregate results to `artifacts/`. It runs without the original customer data.
-
 ## Business questions
 
 | Question | Approach | Output |
@@ -31,14 +18,6 @@ The demo generates fictional inputs and writes aggregate results to `artifacts/`
 | Which customers should be retained? | RFM scoring and standardized K-Means | `rfm_profile.csv`, `cluster_profile.csv` |
 | Can future spend or purchase timing be predicted? | Snapshot features, logistic regression and a dummy baseline | `classification.json` |
 | Which cohorts retain best? | Monthly acquisition cohorts and activity by months since first purchase | `cohort_retention.csv` |
-
-## Use authorized local data
-
-Place the five source tables in `data/` using the filenames in [the input guide](docs/data.md). Then run
-
-```powershell
-python main.py --data data --cutoff 2019-06-30
-```
 
 Choose a cutoff with at least 90 days of subsequent observation. The default matches the original study period. Outputs are written locally to `artifacts/`. The original datasets and notebook are excluded from this repository.
 
@@ -62,6 +41,3 @@ Customer IDs and dates are part of the order key because transaction IDs can rep
 
 The spend classifier predicts a 90-day revenue band, a proxy for future value rather than full lifetime value or profit. The next-purchase model covers only customers with a subsequently observed purchase, so its estimates are conditional and subject to censoring. Evaluation holds out customers at one snapshot; validate across later time windows before deployment. Marketing correlations are descriptive and do not establish causality.
 
-## Data use
-
-Use only authorized source data. Do not commit customer records or local outputs. The included demo is fictional. No rights to redistribute the original dataset are asserted.
