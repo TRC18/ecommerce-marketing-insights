@@ -31,7 +31,6 @@ Choose a cutoff with at least 90 days of subsequent observation. The default mat
 - `main.py` — command-line entry point
 - `tests/` — synthetic-data tests
 - `notebooks/learning_walkthrough.ipynb` — guided explanation
-- [Interview guide](docs/interview_guide.md) — concepts, code walkthrough and limitations
 
 ## Important assumptions
 
